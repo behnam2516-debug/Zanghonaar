@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fdf6e7">
+<meta name="description" content="کارگاه خلاقیت زنگ هنر پایه پنجم؛ بازی تعاملی نقاشی و تخیل">
+<link rel="manifest" href="manifest.webmanifest">
+<title>کارگاه خلاقیت زنگ هنر - پایه پنجم</title>
+<style>
+:root{--bg:#fdf6e7;--card:#fffdf9;--ink:#2b2623;--muted:#6e655f;--accent:#e06d53;--green:#2b8a78;--border:#e6d7be;--chip:#f5ead6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+.app{max-width:1080px;margin:auto}
+header,.panel,footer{background:var(--card);border:2px solid var(--border);border-radius:16px}
+header{padding:14px 18px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:1.2rem;color:var(--accent)}header p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stage-btn,.action,.shape-item{font-family:inherit;font-weight:700;cursor:pointer}
+.stage-btn{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:10px 5px;color:var(--ink)}
+.stage-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
+.workspace{display:grid;grid-template-columns:310px 1fr;gap:12px;align-items:start}
+.panel{padding:14px}.panel h2{margin:0 0 8px;font-size:1.03rem;color:var(--green)}
+.prompt{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:.92rem;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.colors{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 14px}
+.color-dot{width:30px;height:30px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 2px var(--border);cursor:pointer}
+.color-dot.active{box-shadow:0 0 0 3px var(--ink)}
+.action{background:var(--chip);border:1.5px solid var(--border);border-radius:10px;padding:8px 11px;color:var(--ink);font-size:.86rem}
+.action.primary{background:var(--green);color:white;border-color:var(--green)}
+.action.warn{background:#fbeae6;color:#a3371e;border-color:#e8b8ad}
+.action.active-mode{background:var(--accent);color:white;border-color:var(--accent)}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.shape-item{background:var(--chip);border:1.5px solid var(--border);border-radius:10px;padding:9px 3px;font-size:.82rem}
+.canvas-wrap{position:relative;width:100%;border:2px solid var(--border);border-radius:14px;overflow:hidden;background:white;touch-action:none}
+canvas{display:block;width:100%;height:430px;touch-action:none}
+.canvas-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px}
+.timer{background:var(--chip);padding:6px 12px;border-radius:10px;font-weight:bold}
+footer{margin-top:14px;text-align:center;padding:10px;font-weight:bold}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+@media(max-width:820px){.workspace{grid-template-columns:1fr}.canvas-panel{order:-1}}
+@media(max-width:600px){body{padding:8px}canvas{height:340px}header{padding:12px}h1{font-size:1.05rem}.stage-btn{font-size:.82rem}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><h1>کارگاه خلاقیت زنگ هنر - پایه پنجم</h1><p>بازی تعاملی نقاشی و تخیل ویژه زنگ هنر</p></div><button class="action primary" id="save">ذخیره و دانلود نقاشی (PNG)</button></header>
+<nav class="stages">
+<button class="stage-btn active" data-stage="1">۱. خط جادویی</button>
+<button class="stage-btn" data-stage="2">۲. موجود با اشکال</button>
+<button class="stage-btn" data-stage="3">۳. چالش تخیل</button>
+</nav>
+<div class="workspace">
+<aside class="panel">
+<section id="s1"><h2>مرحله اول: خط جادویی</h2><div class="prompt">خط روی صفحه را کامل کن و به یک نقاشی خلاقانه تبدیل کن!</div><div class="row"><button class="action primary" id="newLine">خط تصادفی جدید</button></div></section>
+<section id="s2" class="hidden"><h2>مرحله دوم: موجود با اشکال</h2><div class="prompt">با شکل‌های زیر یک موجود یا گیاه بامزه بساز. شکل را انتخاب کن و جابه‌جا، بزرگ، کوچک یا چرخان کن؛ یا جزئیاتش را نقاشی کن.</div>
+<div class="shapes">
+<button class="shape-item" data-shape="circle">○ دایره</button><button class="shape-item" data-shape="triangle">△ مثلث</button><button class="shape-item" data-shape="square">□ مربع</button><button class="shape-item" data-shape="star">☆ ستاره</button><button class="shape-item" data-shape="drop">💧 قطره</button><button class="shape-item" data-shape="spiral">🌀 مارپیچ</button>
+</div><div class="row"><button class="action" id="move">جابه‌جایی شکل</button><button class="action" id="draw">نقاشی جزئیات</button></div>
+<div class="row"><button class="action" id="bigger">بزرگ‌تر (+)</button><button class="action" id="smaller">کوچک‌تر (-)</button><button class="action" id="rotate">چرخش</button></div></section>
+<section id="s3" class="hidden"><h2>مرحله سوم: چالش تخیل</h2><div class="prompt" id="challenge">تصور کن یک خانه در میان ابرها یا در اعماق دریا داری؛ آن را نقاشی کن!</div>
+<div class="row"><button class="action primary" id="newChallenge">چالش جدید</button><button class="action" id="timerToggle">شروع تایمر ۵ دقیقه‌ای</button></div><div class="timer" id="timer">زمان: ۰۵:۰۰</div></section>
+<hr><h2>ابزار رنگ و قلم</h2><div class="colors" id="palette"></div>
+<div class="row"><label for="thickness">ضخامت قلم:</label><input id="thickness" type="range" min="2" max="20" value="5"><b id="thicknessValue">۵</b></div>
+<div class="row"><button class="action" id="undo">بازگشت</button><button class="action warn" id="clear">پاک کردن بوم</button></div>
+</aside>
+<section class="panel canvas-panel"><div class="canvas-wrap"><canvas id="canvas"></canvas></div><div class="canvas-footer"><span id="hint">حالت فعال: کامل کردن خط جادویی</span><b>طراح: مهسا حسنی</b></div></section>
+</div>
+<footer>طراح: مهسا حسنی</footer>
+</div>
+<script>
+(()=>{
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const colors=['#2b2623','#e06d53','#2b8a78','#e6a82e','#3b6ea5','#9b5de5','#d9487d','#6b8e23'];
+let color=colors[0],brush=5,stage=1,mode='draw',drawing=false,dragging=false,last=null,offset={x:0,y:0};
+let shapes=[],selected=null,history=[],lineNo=0,challengeNo=0,seconds=300,timerId=null;
+const challenges=['تصور کن یک خانه در میان ابرها یا در اعماق دریا داری؛ آن را نقاشی کن!','اگر می‌توانستی وسیله‌ای جادویی اختراع کنی که مشق‌ها را مرتب کند، چه شکلی بود؟','یک باغ پر از درختان میوه‌های عجیب و رنگارنگ نقاشی کن!','یک حیوان مهربان با بال‌های پروانه‌ای در حیاط مدرسه نقاشی کن!'];
+const palette=$('palette');
+colors.forEach((c,i)=>{let b=document.createElement('button');b.className='color-dot'+(!i?' active':'');b.style.background=c;b.title=c;b.setAttribute('aria-label','رنگ '+c);b.onclick=()=>{color=c;document.querySelectorAll('.color-dot').forEach(x=>x.classList.remove('active'));b.classList.add('active');let s=shapes.find(x=>x.id===selected);if(s){s.color=c;renderShapes()}};palette.appendChild(b)});
+function dpr(){return Math.min(devicePixelRatio||1,1.5)}
+function resize(){let old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(old.width)old.getContext('2d').drawImage(canvas,0,0);let r=canvas.getBoundingClientRect(),p=dpr();canvas.width=Math.max(300,Math.floor(r.width*p));canvas.height=Math.max(260,Math.floor(r.height*p));ctx.setTransform(p,0,0,p,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width/p,canvas.height/p);if(old.width)ctx.drawImage(old,0,0,canvas.width,canvas.height);ctx.setTransform(p,0,0,p,0,0)}
+function size(){return {w:canvas.width/dpr(),h:canvas.height/dpr()}}
+function snapshot(){history.push({image:canvas.toDataURL(),shapes:JSON.parse(JSON.stringify(shapes))});if(history.length>15)history.shift()}
+function guide(n){let {w,h}=size(),x=w/2,y=h/2;ctx.save();ctx.strokeStyle='#2b2623';ctx.lineWidth=3.5;ctx.lineCap='round';ctx.beginPath();if(n%3===0){ctx.moveTo(x-95,y+15);ctx.bezierCurveTo(x-50,y-65,x-10,y+55,x+25,y-25);ctx.bezierCurveTo(x+55,y-65,x+80,y+35,x+105,y-10)}else if(n%3===1){ctx.moveTo(x-70,y+25);ctx.bezierCurveTo(x-80,y-55,x+10,y-65,x+15,y-5);ctx.bezierCurveTo(x+20,y+45,x+85,y+35,x+75,y-30)}else{ctx.moveTo(x-85,y-20);ctx.quadraticCurveTo(x-20,y+75,x+10,y);ctx.quadraticCurveTo(x+40,y-75,x+90,y+20)}ctx.stroke();ctx.restore()}
+function drawShape(s){ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle*Math.PI/180);ctx.scale(s.scale,s.scale);ctx.strokeStyle=s.color;ctx.fillStyle=s.color+'22';ctx.lineWidth=2.5;let r=34;ctx.beginPath();if(s.type==='circle')ctx.arc(0,0,r,0,Math.PI*2);else if(s.type==='square')ctx.rect(-r,-r,2*r,2*r);else if(s.type==='triangle'){ctx.moveTo(0,-r);ctx.lineTo(r,r);ctx.lineTo(-r,r);ctx.closePath()}else if(s.type==='star'){for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;i?ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath()}else if(s.type==='drop'){ctx.moveTo(0,-r);ctx.bezierCurveTo(r*1.1,0,r*.85,r,0,r);ctx.bezierCurveTo(-r*.85,r,-r*1.1,0,0,-r)}else if(s.type==='spiral'){for(let a=0;a<Math.PI*5;a+=.25){let rr=a*2.1;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}}if(s.type!=='spiral')ctx.fill();ctx.stroke();if(s.id===selected&&stage===2&&mode==='move'){ctx.setLineDash([5,4]);ctx.strokeStyle='#e06d53';ctx.strokeRect(-40,-40,80,80)}ctx.restore()}
+function renderShapes(){shapes.forEach(drawShape)}
+function point(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function hit(p){for(let i=shapes.length-1;i>=0;i--){let s=shapes[i],dx=p.x-s.x,dy=p.y-s.y;if(dx*dx+dy*dy<=(44*s.scale)**2)return s}return null}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);let p=point(e);if(stage===2&&mode==='move'){let s=hit(p);if(s){selected=s.id;dragging=true;offset={x:p.x-s.x,y:p.y-s.y};renderShapes();return}}snapshot();drawing=true;last=p;ctx.strokeStyle=color;ctx.lineWidth=brush;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke()});
+canvas.addEventListener('pointermove',e=>{if(!drawing&&!dragging)return;e.preventDefault();let p=point(e);if(dragging){let s=shapes.find(x=>x.id===selected);if(s){s.x=p.x-offset.x;s.y=p.y-offset.y;renderShapes()}return}if(drawing&&last){ctx.strokeStyle=color;ctx.lineWidth=brush;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p}});
+function stop(){drawing=false;dragging=false;last=null}canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+function setMode(m){mode=m;$('move').classList.toggle('active-mode',m==='move');$('draw').classList.toggle('active-mode',m==='draw');$('hint').textContent=m==='move'?'حالت فعال: جابه‌جایی و تنظیم اشکال':'حالت فعال: نقاشی جزئیات'}
+document.querySelectorAll('.stage-btn').forEach(b=>b.onclick=()=>{stage=+b.dataset.stage;document.querySelectorAll('.stage-btn').forEach(x=>x.classList.toggle('active',x===b));['s1','s2','s3'].forEach((id,i)=>$(id).classList.toggle('hidden',stage!==i+1));if(stage===1){mode='draw';$('hint').textContent='حالت فعال: کامل کردن خط جادویی'}else if(stage===2)setMode('move');else{$('hint').textContent='حالت فعال: نقاشی چالش تخیل';mode='draw'}});
+$('newLine').onclick=()=>{snapshot();lineNo++;guide(lineNo)};
+$('move').onclick=()=>setMode('move');$('draw').onclick=()=>setMode('draw');
+document.querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>{setMode('move');let z=size(),s={id:Date.now()+Math.random(),type:b.dataset.shape,x:z.w*(.3+Math.random()*.4),y:z.h*(.3+Math.random()*.4),scale:1,angle:0,color};snapshot();shapes.push(s);selected=s.id;renderShapes()});
+$('bigger').onclick=()=>{let s=shapes.find(x=>x.id===selected);if(s){s.scale=Math.min(2.4,+(s.scale+.2).toFixed(2));renderShapes()}};
+$('smaller').onclick=()=>{let s=shapes.find(x=>x.id===selected);if(s){s.scale=Math.max(.4,+(s.scale-.2).toFixed(2));renderShapes()}};
+$('rotate').onclick=()=>{let s=shapes.find(x=>x.id===selected);if(s){s.angle=(s.angle+25)%360;renderShapes()}};
+$('newChallenge').onclick=()=>{$('challenge').textContent=challenges[++challengeNo%challenges.length]};
+$('thickness').oninput=e=>{brush=+e.target.value;$('thicknessValue').textContent=String(brush).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])};
+function timerText(){let m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');$('timer').textContent='زمان: '+(m+':'+s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+$('timerToggle').onclick=()=>{if(timerId){clearInterval(timerId);timerId=null;$('timerToggle').textContent='ادامه تایمر'}else{if(seconds===0)seconds=300;$('timerToggle').textContent='توقف تایمر';timerId=setInterval(()=>{if(seconds>0){seconds--;timerText()}else{clearInterval(timerId);timerId=null;$('timerToggle').textContent='شروع مجدد تایمر';alert('زمان چالش به پایان رسید!')}} ,1000)}};
+$('undo').onclick=()=>{if(stage===2&&mode==='move'&&shapes.length){shapes.pop();selected=shapes.length?shapes[shapes.length-1].id:null;renderShapes();return}let h=history.pop();if(!h)return;shapes=h.shapes;let im=new Image();im.onload=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);ctx.setTransform(dpr(),0,0,dpr(),0,0);renderShapes()};im.src=h.image};
+$('clear').onclick=()=>{snapshot();shapes=[];selected=null;let z=size();ctx.fillStyle='#fff';ctx.fillRect(0,0,z.w,z.h);if(stage===1)guide(lineNo)};
+$('save').onclick=()=>{let z=size(),out=document.createElement('canvas'),p=28,hh=54,fh=44;out.width=canvas.width+p*2;out.height=canvas.height+p*2+hh+fh;let c=out.getContext('2d');c.fillStyle='#fdf6e7';c.fillRect(0,0,out.width,out.height);c.strokeStyle='#e06d53';c.lineWidth=6;c.strokeRect(10,10,out.width-20,out.height-20);c.fillStyle='#2b2623';c.textAlign='center';c.font='bold 22px Tahoma';c.fillText('کارگاه خلاقیت زنگ هنر - پایه پنجم',out.width/2,42);c.drawImage(canvas,p,p+hh);c.font='bold 18px Tahoma';c.fillText('طراح: مهسا حسنی',out.width/2,out.height-22);let a=document.createElement('a');a.download='naghashi-zang-honar.png';a.href=out.toDataURL('image/png');a.click()};
+window.addEventListener('resize',()=>{resize();renderShapes()});resize();guide(0);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
